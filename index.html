@@ -76,7 +76,7 @@
     "International"
   ],
   "founder": { "@type": "Person", "name": "Saad Chetuan", "jobTitle": "Fondateur & Directeur" },
-  "sameAs": ["https://link.me/rrizzen", "https://www.instagram.com/rrizzen/"],
+  "sameAs": ["https://www.instagram.com/rrizzen/"],
   "knowsAbout": ["Meta Ads", "Google Ads", "Production vidéo", "Reels", "Automatisation IA", "Chatbots WhatsApp et Instagram", "Branding", "Sites web"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -636,10 +636,6 @@ textarea.input{min-height:6.5rem;resize:vertical}
 .summary__placeholder{font-size:.9375rem;color:var(--paper-soft)}
 .summary__text{padding-top:1.25rem;border-top:1px solid var(--hair-d);font-family:var(--f-serif);font-size:1.2rem;line-height:1.35;text-wrap:pretty}
 .summary__actions{display:grid;gap:.6rem}
-.summary__link{display:inline-block;justify-self:center;padding-block:.7rem;text-align:center;font-size:.875rem;color:var(--paper-soft);text-decoration:underline;text-decoration-color:var(--hair-d);text-underline-offset:4px;transition:color var(--t-micro),text-decoration-color var(--t-micro)}
-.summary__link:hover{color:var(--cream);text-decoration-color:var(--coral)}
-.summary__link .ico{display:inline-block;margin-left:.35rem;vertical-align:-.12em}
-.summary__link .nw{white-space:nowrap}
 .summary__status{min-height:1.5em;font-size:.875rem;color:var(--coral);text-align:center}
 .is-flash{animation:flash var(--t-editorial) var(--ease-zen)}
 @keyframes flash{from{background:color-mix(in oklab,var(--coral) 26%,transparent)}}
@@ -1150,7 +1146,6 @@ textarea.input{min-height:6.5rem;resize:vertical}
               <button class="btn btn--ghost btn--block" type="button" data-copy>
                 <span class="btn__label"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copier le récapitulatif</span></span>
               </button>
-              <a class="summary__link" href="https://link.me/rrizzen" target="_blank" rel="noopener" data-link="portfolio"><span data-i18n="sum.portfolio">Découvrir nos réalisations sur</span> <span class="nw"><span data-cfg-text="portfolio">link.me/rrizzen</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span><span class="sr-only" data-i18n="sr.tab"> (nouvel onglet)</span></a>
             </div>
             <p class="summary__status" role="status" aria-live="polite" data-sim-status></p>
             <div class="summary__focus" data-sum="focus"><p class="summary__placeholder">Sélectionnez un secteur et un pack pour révéler vos axes prioritaires.</p></div>
@@ -1189,14 +1184,6 @@ textarea.input{min-height:6.5rem;resize:vertical}
               <span class="channel__label" data-i18n="email">E-mail</span>
               <span class="channel__value" data-cfg-text="email">contact@rrizzen.com</span>
               <span class="channel__icon" aria-hidden="true"><span class="btn__icon"><svg class="ico"><use href="#i-arrow-ur"/></svg><svg class="ico"><use href="#i-arrow-ur"/></svg></span></span>
-            </a>
-          </li>
-          <li>
-            <a class="channel" href="https://link.me/rrizzen" target="_blank" rel="noopener" data-link="portfolio">
-              <span class="channel__label" data-i18n="ch.portfolio">Portfolio &amp; liens</span>
-              <span class="channel__value" data-cfg-text="portfolio">link.me/rrizzen</span>
-              <span class="channel__icon" aria-hidden="true"><span class="btn__icon"><svg class="ico"><use href="#i-arrow-ur"/></svg><svg class="ico"><use href="#i-arrow-ur"/></svg></span></span>
-              <span class="sr-only" data-i18n="sr.tab"> (nouvel onglet)</span>
             </a>
           </li>
           <li>
@@ -1251,7 +1238,6 @@ textarea.input{min-height:6.5rem;resize:vertical}
             <li><a href="https://wa.me/212716261447?text=Bonjour%20RRIZZEN%2C%20je%20souhaite%20discuter%20d%E2%80%99un%20projet%20avec%20vous." target="_blank" rel="noopener" data-link="whatsapp"><span class="stack"><small>WhatsApp Business</small><span data-cfg-text="phone">+212 7 16 26 14 47</span></span></a></li>
             <li><a href="https://www.instagram.com/rrizzen/" target="_blank" rel="noopener" data-link="instagram"><span class="stack"><small>Instagram</small><span data-cfg-text="instagram">@rrizzen</span></span></a></li>
             <li><a href="mailto:contact@rrizzen.com" data-link="email"><span class="stack"><small data-i18n="email">E-mail</small><span data-cfg-text="email">contact@rrizzen.com</span></span></a></li>
-            <li><a href="https://link.me/rrizzen" target="_blank" rel="noopener" data-link="portfolio"><span class="stack"><small>Portfolio</small><span data-cfg-text="portfolio">link.me/rrizzen</span></span></a></li>
             <li><span class="stack"><small>Studio</small><span data-i18n="foot.studio">Tanger, Maroc — Disponible à l’international</span></span></li>
           </ul>
         </div>
@@ -1357,7 +1343,6 @@ const CONFIG = {
   EMAIL: 'contact@rrizzen.com',
   PHONE_DISPLAY: '+212 7 16 26 14 47',
   WHATSAPP_URL: 'https://wa.me/212716261447',
-  PORTFOLIO_URL: 'https://link.me/rrizzen',
   INSTAGRAM_HANDLE: '@rrizzen',
   INSTAGRAM_URL: 'https://www.instagram.com/rrizzen/',
   TIMEZONE: 'Africa/Casablanca',
@@ -1492,7 +1477,6 @@ const I18N_EN = {
  "contact.lede": "Launch, relaunch or scale-up: let’s talk about your goals and build together the system that will make you grow — on WhatsApp, by email or over a coffee in Tangier.",
  "contact.founder": "Founded in Tangier by <strong>Saad Chetuan</strong> — Founder &amp; Creative Director.",
  "email": "Email",
- "ch.portfolio": "Portfolio &amp; links",
  "foot.sr": "RRIZZEN — information and contact",
  "foot.statement": "An AI-powered creative and marketing studio. We make ambitious brands irresistible — and we build the systems that help them grow. From Tangier, for the world.",
  "foot.services": "Services",
@@ -1528,7 +1512,6 @@ const I18N_EN = {
  "viz.iter": "Continuous iteration",
  "chat.online": "Online",
  "sum.wa": "Send my request on WhatsApp",
- "sum.portfolio": "See our work on",
  "cta.wa": "Continue on WhatsApp",
  "cta.talk": "Let’s talk about your project",
  "foot.top": "Back to top",
@@ -1777,15 +1760,13 @@ const JS_STR = {
       whatsapp: waUrl(L().msgDefault),
       call: waUrl(L().msgCall),
       email: 'mailto:' + CONFIG.EMAIL,
-      portfolio: CONFIG.PORTFOLIO_URL,
       instagram: CONFIG.INSTAGRAM_URL
     };
     $$('[data-link]').forEach((a) => { const h = hrefs[a.dataset.link]; if (h) a.setAttribute('href', h); });
     const texts = {
       email: CONFIG.EMAIL,
       phone: CONFIG.PHONE_DISPLAY,
-      instagram: CONFIG.INSTAGRAM_HANDLE,
-      portfolio: CONFIG.PORTFOLIO_URL.replace(/^https?:\/\//, '')
+      instagram: CONFIG.INSTAGRAM_HANDLE
     };
     $$('[data-cfg-text]').forEach((el) => { const t = texts[el.dataset.cfgText]; if (t) el.textContent = t; });
     if (CONFIG.LOGO_SRC && CONFIG.LOGO_SRC !== 'logo.png') {
