@@ -605,6 +605,35 @@ dialog{padding:0;border:0;background:transparent;color:inherit}
 .opt__incl{margin-top:.35rem;font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
 .opt__input:checked+.opt__box .opt__incl{color:var(--paper-soft)}
 
+/* Sur-mesure & options en carte : panneaux dépliants, cases à cocher, quantités */
+.sim-drop{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;margin-inline:-.5rem;visibility:hidden;opacity:0;transition:grid-template-rows var(--t-ui) var(--ease-zen),opacity var(--t-ui) var(--ease-zen),visibility 0s linear var(--t-ui)}
+.sim-drop.is-open{grid-template-rows:1fr;visibility:inherit;opacity:1;transition-delay:0s}
+.sim-drop__in{min-height:0;overflow:hidden;padding-inline:.5rem}
+.svc{display:grid;gap:1.5rem;padding-block:1.25rem .5rem}
+.svc .field__error{margin-bottom:-.5rem}
+.svc__title{margin-bottom:.75rem;font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.svc__list{display:grid;gap:.6rem}
+.svc__list--duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:639px){.svc__list--duo{grid-template-columns:1fr}}
+.sim-drop.is-missing .svc__list{animation:nudge .5s var(--ease-zen)}
+.sim-drop.is-missing .opt__box{border-color:var(--petrol)}
+.opt--check .opt__box{align-content:center;padding-block:.85rem}
+.opt--check .opt__title{font-weight:600;font-size:.9375rem}
+.opt--check .opt__check{top:50%;margin-top:-.725rem;border-radius:.4rem}
+.qty{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding-block:.6rem .4rem}
+.pill{position:relative;display:block;cursor:pointer}
+.pill__box{display:flex;align-items:center;min-height:2.5rem;padding:.35rem 1rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--petrol);font-weight:600;font-size:.8125rem;white-space:nowrap;transition:border-color var(--t-micro),background-color var(--t-micro) var(--ease-zen)}
+.pill:hover .pill__box{border-color:var(--petrol)}
+.pill__input:focus-visible+.pill__box{outline:3px solid var(--coral);outline-offset:3px;box-shadow:0 0 0 3px var(--petrol)}
+.pill__input:checked+.pill__box{background:var(--coral);border-color:var(--coral)}
+.addons__toggle{display:flex;align-items:center;gap:.85rem;width:100%;min-height:3.25rem;padding:.7rem 1.15rem;border-radius:var(--radius-m);border:1px dashed var(--line-strong);color:var(--petrol);font-weight:600;font-size:.9375rem;line-height:1.4;text-align:left;transition:border-color var(--t-micro),background-color var(--t-micro) var(--ease-zen)}
+.addons__toggle:hover,.addons__toggle[aria-expanded="true"]{border-color:var(--petrol);background:var(--paper)}
+.addons__opt{font-weight:400;color:var(--ink-soft)}
+.addons__sign{position:relative;flex:none;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--petrol);color:var(--cream);transition:transform var(--t-ui) var(--ease-zen)}
+.addons__sign::before,.addons__sign::after{content:"";position:absolute;left:50%;top:50%;width:.65rem;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.addons__sign::after{transform:translate(-50%,-50%) rotate(90deg)}
+.addons__toggle[aria-expanded="true"] .addons__sign{transform:rotate(45deg)}
+
 .field{display:grid;gap:.5rem}
 .field__label{font-weight:600;font-size:.9375rem}
 .field__label span{font-weight:400;color:var(--fg-soft)}
@@ -627,6 +656,13 @@ textarea.input{min-height:6.5rem;resize:vertical}
 .summary__rows dt{font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-soft)}
 .summary__rows dd{font-weight:600;text-align:right}
 .summary__rows dd.is-empty{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:1.1rem;color:var(--paper-soft)}
+.summary__row--list{flex-wrap:wrap}
+.summary__row--list dd{margin-left:auto}
+.summary__rows .summary__picks{flex:1 0 100%;font-weight:400;text-align:left}
+.summary__picks ul{display:grid;gap:.35rem}
+.summary__picks li{display:flex;align-items:flex-start;gap:.65rem;font-size:.9375rem;line-height:1.4}
+.summary__picks li::before{content:"";flex:none;width:.45rem;height:.45rem;margin-top:.45em;border-radius:2px;background:var(--coral)}
+.summary__note{font-size:.8125rem;line-height:1.45;text-align:center;color:var(--paper-soft)}
 .summary__focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:1.25rem 1.5rem;padding-top:1.25rem;border-top:1px solid var(--hair-d)}
 .summary__focus .summary__placeholder{grid-column:1/-1}
 .summary__group-title{font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-soft)}
@@ -1114,11 +1150,76 @@ textarea.input{min-height:6.5rem;resize:vertical}
           <fieldset class="sim-step" id="sim-pack">
             <legend class="sim-step__legend"><span class="sim-step__no" data-i18n="sim.step2">Étape 02</span><span class="sim-step__q" data-i18n="sim.q2">Quel niveau d’accompagnement&nbsp;?</span></legend>
             <div class="opts opts--pack" data-stagger>
-              <label class="opt opt--pack"><input class="opt__input sr-only" type="radio" name="pack" value="lancement"><span class="opt__box"><span class="opt__num" aria-hidden="true">01</span><span class="opt__main"><span class="opt__title" data-i18n="pack.1">Pack Lancement</span><span class="opt__desc" data-i18n="pack.1.d">Structurer sa présence digitale et lancer l’acquisition.</span><span class="opt__incl" data-i18n="pack.1.i">Identité · Contenus essentiels · Lancement publicitaire</span></span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
-              <label class="opt opt--pack"><input class="opt__input sr-only" type="radio" name="pack" value="croissance"><span class="opt__box"><span class="opt__num" aria-hidden="true">02</span><span class="opt__main"><span class="opt__title" data-i18n="pack.2">Pack Croissance</span><span class="opt__desc" data-i18n="pack.2.d">Accélérer avec des Reels mensuels et des Meta Ads optimisées.</span><span class="opt__incl" data-i18n="pack.2.i">Reels mensuels · Gestion Meta Ads · Optimisation continue</span></span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
-              <label class="opt opt--pack"><input class="opt__input sr-only" type="radio" name="pack" value="domination"><span class="opt__box"><span class="opt__num" aria-hidden="true">03</span><span class="opt__main"><span class="opt__title" data-i18n="pack.3">Pack Domination IA</span><span class="opt__desc" data-i18n="pack.3.d">Écosystème complet&nbsp;: contenu, publicité &amp; automatisation IA WhatsApp/Instagram.</span><span class="opt__incl" data-i18n="pack.3.i">Production créative · Acquisition multi-canaux · Automatisation IA</span></span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+              <label class="opt opt--pack"><input class="opt__input sr-only" type="radio" name="pack" value="lancement"><span class="opt__box"><span class="opt__num" aria-hidden="true">01</span><span class="opt__main"><span class="opt__title" data-i18n="pack.1">Pack Lancement</span><span class="opt__desc" data-i18n="pack.1.d">Structurer sa présence digitale et lancer l’acquisition.</span><span class="opt__incl" data-i18n="pack.1.i">Identité · Landing page · Contenus essentiels · Setup Meta Ads</span></span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+              <label class="opt opt--pack"><input class="opt__input sr-only" type="radio" name="pack" value="croissance"><span class="opt__box"><span class="opt__num" aria-hidden="true">02</span><span class="opt__main"><span class="opt__title" data-i18n="pack.2">Pack Croissance</span><span class="opt__desc" data-i18n="pack.2.d">Accélérer avec des Reels mensuels et des Meta Ads optimisées.</span><span class="opt__incl" data-i18n="pack.2.i">8 Reels/mois + tournage · Gestion Meta Ads · Optimisation continue</span></span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+              <label class="opt opt--pack"><input class="opt__input sr-only" type="radio" name="pack" value="domination"><span class="opt__box"><span class="opt__num" aria-hidden="true">03</span><span class="opt__main"><span class="opt__title" data-i18n="pack.3">Pack Domination IA</span><span class="opt__desc" data-i18n="pack.3.d">Écosystème complet&nbsp;: contenu, publicité &amp; automatisation IA WhatsApp/Instagram.</span><span class="opt__incl" data-i18n="pack.3.i">12 Reels pro &amp; IA · Meta &amp; Google Ads · Automatisation IA 24/7</span></span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+              <label class="opt opt--pack"><input class="opt__input sr-only" type="radio" name="pack" value="surmesure" aria-controls="sim-custom"><span class="opt__box"><span class="opt__num" aria-hidden="true">04</span><span class="opt__main"><span class="opt__title" data-i18n="pack.4">Sur-mesure / À la carte</span><span class="opt__desc" data-i18n="pack.4.d">Composez uniquement les services dont vous avez besoin — devis personnalisé sur WhatsApp.</span><span class="opt__incl" data-i18n="pack.4.i">Services individuels · Vidéo pro &amp; IA · Web &amp; automatisation</span></span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+            </div>
+            <div class="sim-drop" id="sim-custom" role="group" aria-labelledby="sim-custom-t" aria-describedby="sim-custom-err">
+              <div class="sim-drop__in">
+                <div class="svc">
+                  <p class="sr-only" id="sim-custom-t" data-i18n="svc.title">Services à la carte</p>
+                  <p class="field__error" id="sim-custom-err" hidden></p>
+                  <fieldset>
+                    <legend class="svc__title" data-i18n="svc.a">Vidéo &amp; Production</legend>
+                    <div class="svc__list">
+                      <div>
+                        <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="service" value="video-pro" aria-expanded="false" aria-controls="qty-video-pro"><span class="opt__box"><span class="opt__title" data-i18n="svc.pro">Pack vidéos Pro avec tournage (sans IA)</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                        <div class="sim-drop" id="qty-video-pro"><div class="sim-drop__in"><div class="qty" role="radiogroup" aria-label="Nombre de vidéos" data-i18n-attr="aria-label:a.qty.videos">
+                          <label class="pill"><input class="pill__input sr-only" type="radio" name="qty-video-pro" value="4" checked><span class="pill__box" data-i18n="qty.v4">4&nbsp;vidéos</span></label>
+                          <label class="pill"><input class="pill__input sr-only" type="radio" name="qty-video-pro" value="8"><span class="pill__box" data-i18n="qty.v8">8&nbsp;vidéos</span></label>
+                          <label class="pill"><input class="pill__input sr-only" type="radio" name="qty-video-pro" value="12"><span class="pill__box" data-i18n="qty.v12">12&nbsp;vidéos</span></label>
+                        </div></div></div>
+                      </div>
+                      <div>
+                        <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="service" value="video-ia" aria-expanded="false" aria-controls="qty-video-ia"><span class="opt__box"><span class="opt__title" data-i18n="svc.ai">Pack vidéos Pro + Génération IA</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                        <div class="sim-drop" id="qty-video-ia"><div class="sim-drop__in"><div class="qty" role="radiogroup" aria-label="Nombre de vidéos" data-i18n-attr="aria-label:a.qty.videos">
+                          <label class="pill"><input class="pill__input sr-only" type="radio" name="qty-video-ia" value="4" checked><span class="pill__box" data-i18n="qty.v4">4&nbsp;vidéos</span></label>
+                          <label class="pill"><input class="pill__input sr-only" type="radio" name="qty-video-ia" value="8"><span class="pill__box" data-i18n="qty.v8">8&nbsp;vidéos</span></label>
+                          <label class="pill"><input class="pill__input sr-only" type="radio" name="qty-video-ia" value="12"><span class="pill__box" data-i18n="qty.v12">12&nbsp;vidéos</span></label>
+                        </div></div></div>
+                      </div>
+                      <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="service" value="motion"><span class="opt__box"><span class="opt__title" data-i18n="svc.motion">Vidéo Motion Design / Code (15–30s)</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset>
+                    <legend class="svc__title" data-i18n="svc.b">Web, Branding &amp; Acquisition</legend>
+                    <div class="svc__list svc__list--duo">
+                      <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="service" value="identite"><span class="opt__box"><span class="opt__title" data-i18n="svc.identity">Identité visuelle (Logo + Charte graphique)</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                      <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="service" value="landing"><span class="opt__box"><span class="opt__title" data-i18n="svc.landing">Landing Page (Conversion / Pub)</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                      <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="service" value="vitrine"><span class="opt__box"><span class="opt__title" data-i18n="svc.site">Site Vitrine (4 à 6 pages)</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                      <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="service" value="institutionnel"><span class="opt__box"><span class="opt__title" data-i18n="svc.school">Site Institutionnel / École</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                      <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="service" value="ads"><span class="opt__box"><span class="opt__title" data-i18n="svc.ads">Setup ou Gestion Meta Ads / Google Ads</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                      <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="service" value="automatisation"><span class="opt__box"><span class="opt__title" data-i18n="svc.auto">Automatisation IA (Make / Zapier / WhatsApp)</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
             </div>
           </fieldset>
+
+          <div class="addons">
+            <button class="addons__toggle" type="button" aria-expanded="false" aria-controls="sim-addons"><span class="addons__sign" aria-hidden="true"></span><span><span data-i18n="add.toggle">Ajouter des options en carte</span> <span class="addons__opt" data-i18n="optional">(facultatif)</span></span></button>
+            <div class="sim-drop" id="sim-addons" role="group" aria-label="Options en carte" data-i18n-attr="aria-label:a.addons">
+              <div class="sim-drop__in">
+                <div class="svc">
+                  <div class="svc__list">
+                    <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="addon" value="tournage"><span class="opt__box"><span class="opt__title" data-i18n="add.shoot">Tournage sur place à Tanger (demi-journée)</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                    <div>
+                      <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="addon" value="cartes" aria-expanded="false" aria-controls="qty-cartes"><span class="opt__box"><span class="opt__title" data-i18n="add.cards">Cartes de visite premium</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                      <div class="sim-drop" id="qty-cartes"><div class="sim-drop__in"><div class="qty" role="radiogroup" aria-label="Quantité de cartes" data-i18n-attr="aria-label:a.qty.cards">
+                        <label class="pill"><input class="pill__input sr-only" type="radio" name="qty-cartes" value="500"><span class="pill__box" data-i18n="qty.c500">500&nbsp;ex.</span></label>
+                        <label class="pill"><input class="pill__input sr-only" type="radio" name="qty-cartes" value="1000" checked><span class="pill__box" data-i18n="qty.c1000">1&nbsp;000&nbsp;ex.</span></label>
+                      </div></div></div>
+                    </div>
+                    <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="addon" value="plaque"><span class="opt__box"><span class="opt__title" data-i18n="add.plate">Plaque Avis Google (NFC + QR)</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                    <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="addon" value="commerce"><span class="opt__box"><span class="opt__title" data-i18n="add.shop">Pack Commerce (1&nbsp;000 cartes 2-en-1 + Plaque NFC)</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                    <label class="opt opt--check"><input class="opt__input sr-only" type="checkbox" name="addon" value="maintenance"><span class="opt__box"><span class="opt__title" data-i18n="add.care">Maintenance &amp; support site web</span><span class="opt__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div class="field">
             <label class="field__label" for="sim-company"><span data-i18n="sim.company">Nom de votre entreprise</span> <span data-i18n="optional">(facultatif)</span></label>
@@ -1134,7 +1235,8 @@ textarea.input{min-height:6.5rem;resize:vertical}
             </div>
             <dl class="summary__rows">
               <div><dt data-i18n="sum.sector">Secteur</dt><dd class="is-empty" data-sum="sector">À sélectionner</dd></div>
-              <div><dt>Pack</dt><dd class="is-empty" data-sum="pack">À sélectionner</dd></div>
+              <div class="summary__row--list"><dt data-i18n="sum.pack">Accompagnement</dt><dd class="is-empty" data-sum="pack">À sélectionner</dd><dd class="summary__picks" data-sum="services" hidden></dd></div>
+              <div class="summary__row--list" data-sum-row="options" hidden><dt data-i18n="sum.options">Options en carte</dt><dd class="summary__picks" data-sum="options"></dd></div>
               <div data-sum-row="company" hidden><dt data-i18n="sum.company">Entreprise</dt><dd data-sum="company"></dd></div>
             </dl>
             <p class="summary__text" data-sum="text">Votre synthèse personnalisée apparaîtra ici, au fil de vos choix.</p>
@@ -1146,6 +1248,7 @@ textarea.input{min-height:6.5rem;resize:vertical}
               <button class="btn btn--ghost btn--block" type="button" data-copy>
                 <span class="btn__label"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copier le récapitulatif</span></span>
               </button>
+              <p class="summary__note" data-i18n="sum.note">Devis personnalisé envoyé sur WhatsApp sous 24h.</p>
             </div>
             <p class="summary__status" role="status" aria-live="polite" data-sim-status></p>
             <div class="summary__focus" data-sum="focus"><p class="summary__placeholder">Sélectionnez un secteur et un pack pour révéler vos axes prioritaires.</p></div>
@@ -1466,12 +1569,41 @@ const I18N_EN = {
  "pack.1.d": "Structure your digital presence and launch acquisition.",
  "pack.2.d": "Accelerate with monthly Reels and optimised Meta Ads.",
  "pack.3.d": "A complete ecosystem: content, advertising &amp; WhatsApp/Instagram AI automation.",
- "pack.1.i": "Identity · Core content · Ad launch",
- "pack.2.i": "Monthly Reels · Meta Ads management · Continuous optimisation",
- "pack.3.i": "Creative production · Multi-channel acquisition · AI automation",
+ "pack.1.i": "Identity · Landing page · Core content · Meta Ads setup",
+ "pack.2.i": "8 Reels/month + filming · Meta Ads management · Continuous optimisation",
+ "pack.3.i": "12 pro &amp; AI Reels · Meta &amp; Google Ads · 24/7 AI automation",
+ "pack.4": "Custom / À la carte",
+ "pack.4.d": "Pick only the services you need — personalised quote on WhatsApp.",
+ "pack.4.i": "Individual services · Pro &amp; AI video · Web &amp; automation",
+ "svc.title": "À la carte services",
+ "svc.a": "Video &amp; Production",
+ "svc.b": "Web, Branding &amp; Acquisition",
+ "svc.pro": "Pro video pack with filming (no AI)",
+ "svc.ai": "Pro video pack + AI generation",
+ "svc.motion": "Motion design / code video (15–30s)",
+ "svc.identity": "Visual identity (logo + brand guidelines)",
+ "svc.landing": "Landing page (conversion / ads)",
+ "svc.site": "Showcase website (4 to 6 pages)",
+ "svc.school": "Institutional / school website",
+ "svc.ads": "Meta Ads / Google Ads setup or management",
+ "svc.auto": "AI automation (Make / Zapier / WhatsApp)",
+ "qty.v4": "4&nbsp;videos",
+ "qty.v8": "8&nbsp;videos",
+ "qty.v12": "12&nbsp;videos",
+ "qty.c500": "500&nbsp;pcs",
+ "qty.c1000": "1,000&nbsp;pcs",
+ "add.toggle": "Add print &amp; on-site options",
+ "add.shoot": "On-site filming in Tangier (half day)",
+ "add.cards": "Premium business cards",
+ "add.plate": "Google Reviews plaque (NFC + QR)",
+ "add.shop": "Retail pack (1,000 2-in-1 cards + NFC plaque)",
+ "add.care": "Website maintenance &amp; support",
  "optional": "(optional)",
  "sum.title": "Your summary",
  "sum.sector": "Industry",
+ "sum.pack": "Support",
+ "sum.options": "Extra options",
+ "sum.note": "Personalised quote sent on WhatsApp within 24h.",
  "sum.company": "Company",
  "contact.title": "Your next <em class=\"em-coral\">chapter</em> starts here.",
  "contact.lede": "Launch, relaunch or scale-up: let’s talk about your goals and build together the system that will make you grow — on WhatsApp, by email or over a coffee in Tangier.",
@@ -1496,6 +1628,9 @@ const I18N_EN = {
  "a.nav": "Main navigation",
  "a.areas": "Our areas of work",
  "a.ph.company": "e.g. Strait Café",
+ "a.qty.videos": "Number of videos",
+ "a.qty.cards": "Number of cards",
+ "a.addons": "Extra options",
  "a.top": "RRIZZEN — back to top of page",
  "a.footer": "Footer",
  "a.menu": "Main menu",
@@ -1524,14 +1659,12 @@ const JS_STR = {
  "colon": "\u00a0: ",
  "msgDefault": "Bonjour RRIZZEN, je souhaite discuter d’un projet avec vous.",
  "msgCall": "Bonjour RRIZZEN, je souhaite réserver un appel stratégique pour mon projet.",
- "msgHello": "Bonjour RRIZZEN,",
- "msgIntro": "Je souhaite démarrer un projet avec vous\u00a0:",
+ "msgIntro": "Bonjour RRIZZEN, je souhaite recevoir un devis personnalisé\u00a0:",
  "msgSector": "Secteur",
- "msgPack": "Pack",
+ "msgPack": "Formule",
+ "msgServices": "Services choisis",
+ "msgOptions": "Options en carte",
  "msgCompany": "Entreprise",
- "msgFocus": "Axes prioritaires",
- "msgAsk": "Pouvons-nous planifier un appel stratégique\u00a0?",
- "msgSig": "— Envoyé depuis le configurateur du site RRIZZEN",
  "select": "À sélectionner",
  "focusPack": "Inclus dans votre pack",
  "focusSector": "Pistes pour votre secteur",
@@ -1539,10 +1672,13 @@ const JS_STR = {
  "goalJoin": ", l’enjeu est ",
  "choosePack": "Choisissez maintenant le pack qui correspond à votre ambition.",
  "chooseSector": "Indiquez votre secteur pour affiner la recommandation.",
+ "chooseServices": "Cochez les services qui vous intéressent pour composer votre devis.",
  "textEmpty": "Votre synthèse personnalisée apparaîtra ici, au fil de vos choix.",
  "needSector": "Choisissez d’abord votre secteur d’activité.",
  "needPack": "Choisissez maintenant le pack qui vous correspond.",
+ "needServices": "Sélectionnez au moins un service pour composer votre devis.",
  "updated": "Récapitulatif mis à jour\u00a0: ",
+ "removed": "Retiré du récapitulatif\u00a0: ",
  "copyLabel": "Copier le récapitulatif",
  "copied": "Récapitulatif copié",
  "copyDone": "Récapitulatif copié dans le presse-papiers.",
@@ -1577,14 +1713,6 @@ const JS_STR = {
  "colon": ": ",
  "msgDefault": "Hello RRIZZEN, I’d like to discuss a project with you.",
  "msgCall": "Hello RRIZZEN, I’d like to book a strategy call for my project.",
- "msgHello": "Hello RRIZZEN,",
- "msgIntro": "I’d like to start a project with you:",
- "msgSector": "Industry",
- "msgPack": "Pack",
- "msgCompany": "Company",
- "msgFocus": "Key priorities",
- "msgAsk": "Could we schedule a strategy call?",
- "msgSig": "— Sent from the RRIZZEN website configurator",
  "select": "Select one",
  "focusPack": "Included in your pack",
  "focusSector": "Ideas for your industry",
@@ -1592,10 +1720,13 @@ const JS_STR = {
  "goalJoin": ", the goal is ",
  "choosePack": "Now choose the pack that matches your ambition.",
  "chooseSector": "Tell us your industry to refine the recommendation.",
+ "chooseServices": "Tick the services you’re interested in to build your quote.",
  "textEmpty": "Your personalised summary will appear here as you make your choices.",
  "needSector": "Please choose your industry first.",
  "needPack": "Now choose the pack that suits you.",
+ "needServices": "Select at least one service to build your quote.",
  "updated": "Summary updated: ",
+ "removed": "Removed from summary: ",
  "copyLabel": "Copy summary",
  "copied": "Summary copied",
  "copyDone": "Summary copied to the clipboard.",
@@ -2295,9 +2426,10 @@ const JS_STR = {
     brand: { label: 'Marque / Startup', intro: 'Pour une marque ou une startup', goal: 'd’affirmer votre singularité et d’accélérer votre lancement', focus: ['Identité et narration de marque', 'Lancement multi-canaux', 'Parcours de conversion optimisés'] }
   };
   const PACKS_FR = {
-    lancement: { label: 'Pack Lancement', sentence: 'Le Pack Lancement pose vos fondations digitales' + NB + ': identité, contenus essentiels et lancement publicitaire.', focus: ['Fondations digitales', 'Identité & contenus essentiels', 'Lancement publicitaire'] },
-    croissance: { label: 'Pack Croissance', sentence: 'Le Pack Croissance installe une acquisition régulière' + NB + ': Reels mensuels, gestion Meta Ads et optimisation continue.', focus: ['Reels mensuels', 'Gestion Meta Ads', 'Optimisation continue'] },
-    domination: { label: 'Pack Domination IA', sentence: 'Le Pack Domination IA déploie un système complet' + NB + ': production créative, acquisition multi-canaux et automatisation IA sur WhatsApp et Instagram.', focus: ['Production créative complète', 'Acquisition multi-canaux', 'Automatisation IA WhatsApp & Instagram'] }
+    lancement: { label: 'Pack Lancement', sentence: 'Le Pack Lancement pose vos fondations digitales' + NB + ': identité, landing page, contenus essentiels et setup Meta Ads.', focus: ['Identité', 'Landing page', 'Contenus essentiels', 'Setup Meta Ads'] },
+    croissance: { label: 'Pack Croissance', sentence: 'Le Pack Croissance installe une acquisition régulière' + NB + ': 8 Reels par mois avec tournage, gestion Meta Ads et optimisation continue.', focus: ['8 Reels par mois + tournage', 'Gestion Meta Ads', 'Optimisation continue'] },
+    domination: { label: 'Pack Domination IA', sentence: 'Le Pack Domination IA déploie un système complet' + NB + ': 12 Reels pro & IA, Meta & Google Ads et automatisation IA 24/7 sur WhatsApp et Instagram.', focus: ['12 Reels pro & IA', 'Meta & Google Ads', 'Automatisation IA 24/7 WhatsApp & Instagram'] },
+    surmesure: { label: 'Sur-mesure / À la carte', sentence: 'Votre formule Sur-mesure réunit uniquement les services dont vous avez besoin.', focus: [] }
   };
 
   const SECTORS_EN = {
@@ -2307,9 +2439,10 @@ const JS_STR = {
     brand: { label: 'Brand / Startup', intro: 'For a brand or a startup', goal: 'to assert your distinctiveness and accelerate your launch', focus: ['Brand identity and storytelling', 'Multi-channel launch', 'Optimised conversion journeys'] }
   };
   const PACKS_EN = {
-    lancement: { label: 'Launch Pack', sentence: 'The Launch Pack lays your digital foundations: identity, core content and an ad launch.', focus: ['Digital foundations', 'Identity & core content', 'Ad launch'] },
-    croissance: { label: 'Growth Pack', sentence: 'The Growth Pack sets up steady acquisition: monthly Reels, Meta Ads management and continuous optimisation.', focus: ['Monthly Reels', 'Meta Ads management', 'Continuous optimisation'] },
-    domination: { label: 'AI Domination Pack', sentence: 'The AI Domination Pack deploys a complete system: creative production, multi-channel acquisition and AI automation on WhatsApp and Instagram.', focus: ['Full creative production', 'Multi-channel acquisition', 'AI automation on WhatsApp & Instagram'] }
+    lancement: { label: 'Launch Pack', sentence: 'The Launch Pack lays your digital foundations: identity, landing page, core content and Meta Ads setup.', focus: ['Identity', 'Landing page', 'Core content', 'Meta Ads setup'] },
+    croissance: { label: 'Growth Pack', sentence: 'The Growth Pack sets up steady acquisition: 8 Reels a month with filming, Meta Ads management and continuous optimisation.', focus: ['8 Reels a month + filming', 'Meta Ads management', 'Continuous optimisation'] },
+    domination: { label: 'AI Domination Pack', sentence: 'The AI Domination Pack deploys a complete system: 12 pro & AI Reels, Meta & Google Ads and 24/7 AI automation on WhatsApp and Instagram.', focus: ['12 pro & AI Reels', 'Meta & Google Ads', '24/7 AI automation on WhatsApp & Instagram'] },
+    surmesure: { label: 'Custom / À la carte', sentence: 'Your custom plan brings together only the services you need.', focus: [] }
   };
   let SECTORS = SECTORS_FR, PACKS = PACKS_FR;
 
@@ -2339,6 +2472,9 @@ const JS_STR = {
     const el = {
       sector: $('[data-sum="sector"]'),
       pack: $('[data-sum="pack"]'),
+      services: $('[data-sum="services"]'),
+      options: $('[data-sum="options"]'),
+      optionsRow: $('[data-sum-row="options"]'),
       company: $('[data-sum="company"]'),
       companyRow: $('[data-sum-row="company"]'),
       focus: $('[data-sum="focus"]'),
@@ -2348,7 +2484,11 @@ const JS_STR = {
       copyLabel: $('[data-copy-label]'),
       status: $('[data-sim-status]'),
       progress: $$('[data-prog]', form),
-      companyInput: $('#sim-company')
+      companyInput: $('#sim-company'),
+      custom: $('#sim-custom'),
+      customError: $('#sim-custom-err'),
+      addons: $('#sim-addons'),
+      addonsToggle: $('.addons__toggle', form)
     };
     let statusTimer = 0;
     const setStatus = (msg) => {
@@ -2364,15 +2504,55 @@ const JS_STR = {
     };
     const setText = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
 
+    /* Panneaux dépliants : ScrollTrigger recalculé une fois la transition terminée */
+    let dropTimer = 0;
+    function setDrop(drop, open) {
+      if (drop.classList.contains('is-open') === open) return;
+      drop.classList.toggle('is-open', open);
+      clearTimeout(dropTimer);
+      dropTimer = setTimeout(() => { if (hasGSAP) window.ScrollTrigger.refresh(); }, reduceMotion ? 50 : T.ui * 1000 + 50);
+    }
+
+    /* Texte français d’un nœud data-i18n, quelle que soit la langue affichée */
+    const frText = (node) => {
+      const tpl = document.createElement('template');
+      tpl.innerHTML = i18nNodes.find((n) => n.el === node).fr;
+      return tpl.content.textContent;
+    };
+    const uiText = (node) => node.textContent;
+
+    /* Cases cochées (+ quantité), lues dans le formulaire : aucune copie à synchroniser */
+    const describe = (input, read) => {
+      const qty = $('input[name="qty-' + input.value + '"]:checked', form);
+      return read($('.opt__title', input.parentElement)) + (qty ? ' (' + read(qty.nextElementSibling) + ')' : '');
+    };
+    const picks = (name, read) => $$('input[name="' + name + '"]:checked', form).map((input) => describe(input, read));
+    const services = (read) => (state.pack === 'surmesure' ? picks('service', read) : []); // ignorés dès qu’un pack 01–03 est choisi
+    const options = (read) => picks('addon', read);
+    const missingStep = () => {
+      if (!state.sector) return 'sector';
+      if (!state.pack) return 'pack';
+      return state.pack === 'surmesure' && !services(uiText).length && !options(uiText).length ? 'services' : '';
+    };
+
     function buildMessage() {
-      const s = SECTORS[state.sector], p = PACKS[state.pack], S = L();
-      const lines = [S.msgHello, '', S.msgIntro];
-      if (s) lines.push('• ' + S.msgSector + S.colon + s.label);
-      if (p) lines.push('• ' + S.msgPack + S.colon + p.label);
-      if (state.company) lines.push('• ' + S.msgCompany + S.colon + state.company);
-      if (s && p) lines.push('', S.msgFocus + S.colon + p.focus.concat(s.focus).join(' · ') + '.');
-      lines.push('', S.msgAsk, '', S.msgSig);
-      return lines.join('\n');
+      const S = JS_STR.fr;
+      const line = (label, value) => (value ? ['• ' + label + S.colon + value] : []);
+      return [
+        S.msgIntro,
+        ...line(S.msgSector, SECTORS_FR[state.sector].label),
+        ...line(S.msgPack, PACKS_FR[state.pack].label),
+        ...line(S.msgServices, services(frText).join(', ')),
+        ...line(S.msgOptions, options(frText).join(', ')),
+        ...line(S.msgCompany, state.company)
+      ].join('\n');
+    }
+
+    function fillList(node, items) {
+      const ul = document.createElement('ul');
+      ul.setAttribute('role', 'list');
+      items.forEach((txt) => { const li = document.createElement('li'); li.textContent = txt; ul.appendChild(li); });
+      node.replaceChildren(ul);
     }
 
     function renderFocus(s, p) {
@@ -2389,9 +2569,9 @@ const JS_STR = {
         wrap.append(h, ul);
         el.focus.appendChild(wrap);
       };
-      if (p) group(L().focusPack, p.focus);
+      if (p && p.focus.length) group(L().focusPack, p.focus);
       if (s) group(L().focusSector, s.focus);
-      if (!s && !p) {
+      if (!el.focus.children.length) {
         const ph = document.createElement('p');
         ph.className = 'summary__placeholder';
         ph.textContent = L().focusEmpty;
@@ -2406,33 +2586,47 @@ const JS_STR = {
       el.sector.classList.toggle('is-empty', !s);
       setText(el.pack, p ? p.label : S.select);
       el.pack.classList.toggle('is-empty', !p);
+      const chosen = services(uiText), extras = options(uiText), missing = missingStep();
+      fillList(el.services, chosen);
+      el.services.hidden = !chosen.length;
+      fillList(el.options, extras);
+      el.optionsRow.hidden = !extras.length;
+      setDrop(el.custom, state.pack === 'surmesure');
+      $$('input[type="checkbox"][aria-controls]', form).forEach((input) => {
+        input.setAttribute('aria-expanded', String(input.checked));
+        setDrop($('#' + input.getAttribute('aria-controls')), input.checked);
+      });
+      setText(el.customError, S.needServices);
+      if (missing !== 'services') { el.customError.hidden = true; el.custom.classList.remove('is-missing'); }
       el.companyRow.hidden = !state.company;
       setText(el.company, state.company);
       renderFocus(s, p);
       let txt;
-      if (s && p) txt = s.intro + S.goalJoin + s.goal + '. ' + p.sentence;
+      if (s && p) txt = s.intro + S.goalJoin + s.goal + '. ' + (missing ? S.chooseServices : p.sentence);
       else if (s) txt = s.intro + S.goalJoin + s.goal + '. ' + S.choosePack;
       else if (p) txt = p.sentence + ' ' + S.chooseSector;
       else txt = S.textEmpty;
       setText(el.text, txt);
       el.progress.forEach((li) => {
         const k = li.dataset.prog;
-        li.classList.toggle('is-done', k === 'sector' ? !!s : k === 'pack' ? !!p : !!(s && p));
+        li.classList.toggle('is-done', k === 'sector' ? !!s : k === 'pack' ? !!p : !missing);
       });
-      el.wa.setAttribute('href', waUrl(s && p ? buildMessage() : S.msgDefault));
+      el.wa.setAttribute('href', waUrl(missing ? S.msgDefault : buildMessage()));
       if (changed === 'sector') flash(el.sector.parentElement);
-      if (changed === 'pack') flash(el.pack.parentElement);
+      if (changed === 'pack' || changed === 'service') flash(el.pack.parentElement);
+      if (changed === 'addon') flash(el.optionsRow);
       if (changed === 'sector' || changed === 'pack') flash(el.text);
     }
 
     function requireComplete() {
-      const missing = !state.sector ? 'sector' : !state.pack ? 'pack' : '';
+      const missing = missingStep();
       if (!missing) return true;
-      const fs = $(missing === 'sector' ? '#sim-sector' : '#sim-pack');
+      const fs = $({ sector: '#sim-sector', pack: '#sim-pack', services: '#sim-custom' }[missing]);
       fs.classList.remove('is-missing');
       void fs.offsetWidth;
       fs.classList.add('is-missing');
-      setStatus(missing === 'sector' ? L().needSector : L().needPack);
+      el.customError.hidden = missing !== 'services';
+      setStatus(L()[{ sector: 'needSector', pack: 'needPack', services: 'needServices' }[missing]]);
       scrollToTarget(fs, { focus: false, extra: 24 });
       const first = $('input', fs);
       if (first) first.focus({ preventScroll: true });
@@ -2442,6 +2636,12 @@ const JS_STR = {
     form.addEventListener('submit', (e) => e.preventDefault());
     form.addEventListener('change', (e) => {
       const t = e.target;
+      const item = t.name.startsWith('qty-') ? $('input[value="' + t.name.slice(4) + '"]', form) : t;
+      if (item.name === 'service' || item.name === 'addon') {
+        render(item.name);
+        setStatus((item.checked ? L().updated : L().removed) + describe(item, uiText) + '.');
+        return;
+      }
       if (t.name !== 'sector' && t.name !== 'pack') return;
       state[t.name] = t.value;
       const fs = t.closest('fieldset');
@@ -2449,6 +2649,11 @@ const JS_STR = {
       render(t.name);
       const s = SECTORS[state.sector], p = PACKS[state.pack];
       setStatus(L().updated + [s && s.label, p && p.label].filter(Boolean).join(', ') + '.');
+    });
+    el.addonsToggle.addEventListener('click', () => {
+      const open = el.addonsToggle.getAttribute('aria-expanded') !== 'true';
+      el.addonsToggle.setAttribute('aria-expanded', String(open));
+      setDrop(el.addons, open);
     });
     if (el.companyInput) {
       el.companyInput.addEventListener('input', () => {
