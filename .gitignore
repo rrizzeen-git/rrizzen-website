@@ -1,0 +1,8 @@
+# Working sources, never published
+portfolio-assets/
+rrizzen_print_studio/
+
+# Local only
+.DS_Store
+.claude/
+index copy.html
