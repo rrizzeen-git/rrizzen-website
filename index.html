@@ -272,8 +272,6 @@ html.is-locked{overflow:hidden}
 @media (max-width:479px){.header__actions .lang__globe{display:none}.header__actions .lang__btn{min-width:36px;padding:0 .4rem}.js .menu-toggle{width:44px;padding:0;justify-content:center}.js .menu-toggle>span:not(.menu-toggle__lines){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media (min-width:680px){.header__cta{display:inline-flex}}
 @media (min-width:960px){.nav{display:block}.menu-toggle{display:none}}
-@media (min-width:960px) and (max-width:1179px){.nav__link{padding:0 .5rem}.nav__link::after{left:.5rem;right:.5rem}}
-@media (min-width:960px) and (max-width:1099px){.nav__link{padding:0 .42rem;font-size:.9rem}.nav__link::after{left:.42rem;right:.42rem}.header__actions{flex:none}.header__actions .lang__globe{display:none}.header__cta{white-space:nowrap}}
 .no-js .menu-toggle{display:none}
 .no-js .nav{display:block}
 @media (max-width:959px){.no-js .nav__link{padding:0 .45rem;font-size:.8rem}.no-js .header__cta{display:none}}
@@ -343,12 +341,6 @@ dialog{padding:0;border:0;background:transparent;color:inherit}
 .hero__side{grid-column:1/-1;display:grid;gap:1.6rem;justify-items:start}
 .hero__lede{font-size:clamp(1rem,.95rem + .25vw,1.15rem);line-height:1.6;color:var(--paper-soft);max-width:46ch;text-wrap:pretty}
 .hero__ctas{display:flex;flex-wrap:wrap;gap:.75rem}
-.hero__work{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:2.75rem;padding-inline:.4rem;font-weight:600;font-size:.95rem;color:var(--cream)}
-.hero__work>span{padding-bottom:.15em;background:linear-gradient(var(--coral),var(--coral)) 0 100%/100% 1px no-repeat;transition:background-size var(--t-ui) var(--ease-zen)}
-.hero__work .ico{width:1.05rem;height:1.05rem;color:var(--coral);transition:transform var(--t-ui) var(--ease-zen)}
-.hero__work:hover>span{background-position:100% 100%;background-size:0 1px}
-.hero__work:hover .ico{transform:translateY(3px)}
-@media (max-width:759px){.hero__work{flex:1 1 100%}}
 .hero__meta{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-top:clamp(.5rem,2vh,1.5rem);padding-top:1.1rem;border-top:1px solid var(--hair-d)}
 .hero__facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:.75rem clamp(1.5rem,4vw,4rem)}
 .hero__facts dt{font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-soft)}
@@ -521,16 +513,6 @@ dialog{padding:0;border:0;background:transparent;color:inherit}
 .principles p{color:var(--fg-soft);font-size:.975rem;max-width:38ch}
 @media (max-width:759px){.principles{grid-template-columns:1fr}}
 
-/* Réalisations : aperçu compact sur l'accueil */
-.teaser{padding-block:0 var(--section-pad)}
-.teaser__panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:clamp(1.75rem,4vw,3rem);align-items:end;padding:clamp(1.5rem,5vw,4rem);border-radius:28px;background:var(--petrol);color:var(--fg)}
-.teaser__main{grid-column:1/span 7;display:grid;gap:1.25rem;justify-items:start}
-.teaser__aside{grid-column:8/-1;display:grid;gap:1.6rem;justify-items:start}
-.teaser__facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.75rem 2.25rem;padding-top:1.4rem;border-top:1px solid color-mix(in oklab,var(--cream) 18%,transparent);font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-soft)}
-.teaser__facts li{display:flex;align-items:center;gap:.7rem}
-.teaser__facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--coral);flex:none}
-@media (max-width:959px){.teaser__main,.teaser__aside{grid-column:1/-1}}
-@media (max-width:759px){.teaser__facts{display:grid;gap:.65rem}.teaser__aside .btn{justify-self:stretch;justify-content:center}}
 /* =========================================================================
    10 · MÉTHODE
    ========================================================================= */
@@ -829,11 +811,6 @@ textarea.input{min-height:6.5rem;resize:vertical}
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.2 8.5h13.6l-1.1 10.6a2 2 0 0 1-2 1.9H8.3a2 2 0 0 1-2-1.9L5.2 8.5Z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></symbol>
   <symbol id="i-building" viewBox="0 0 24 24"><path d="M4.5 20.5v-15A1.5 1.5 0 0 1 6 4h7.5A1.5 1.5 0 0 1 15 5.5v15"/><path d="M15 9.5h3a1.5 1.5 0 0 1 1.5 1.5v9.5"/><path d="M3 20.5h18"/><path d="M8 8h3.5M8 11.5h3.5M8 15h3.5"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10 3.5c.5 3.9 2 6.1 7 7-5 .9-6.5 3.1-7 7-.5-3.9-2-6.1-7-7 5-.9 6.5-3.1 7-7Z"/><path d="M18.5 3v4M16.5 5h4"/></symbol>
-  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></symbol>
-  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v15"/><path d="m18 13.5-6 6-6-6"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
-  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4l5.1 4v-13l-5.1 4H4Z"/><path d="M15.8 9.3a4 4 0 0 1 0 5.4"/><path d="M18.4 6.8a7.6 7.6 0 0 1 0 10.4"/></symbol>
-  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4l5.1 4v-13l-5.1 4H4Z"/><path d="m16 9.7 4.6 4.6M20.6 9.7 16 14.3"/></symbol>
 </svg>
 
 <!-- Intro de marque : ≤ 1,3 s, sautable (clic / touche), jamais bloquante -->
@@ -858,7 +835,6 @@ textarea.input{min-height:6.5rem;resize:vertical}
     <nav class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:a.nav">
       <ul class="nav__list" role="list">
         <li><a class="nav__link" href="#expertise" data-i18n="nav.expertise">Expertise</a></li>
-        <li><a class="nav__link" href="/work" data-i18n="nav.work">Réalisations</a></li>
         <li><a class="nav__link" href="#methode" data-i18n="nav.method">Méthode</a></li>
         <li><a class="nav__link" href="#offres" data-i18n="nav.offers">Offres</a></li>
         <li><a class="nav__link" href="#contact" data-i18n="nav.contact">Contact</a></li>
@@ -915,7 +891,6 @@ textarea.input{min-height:6.5rem;resize:vertical}
               <span class="sr-only" data-i18n="sr.wa"> (ouvre WhatsApp dans un nouvel onglet)</span>
             </a>
             <a class="btn btn--ghost" href="#offres"><span class="btn__label" data-i18n="cta.packs">Explorer nos Packs</span></a>
-            <a class="hero__work" href="/work"><span data-i18n="hero.work">Explorer nos Réalisations</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
           </div>
         </div>
 
@@ -1075,27 +1050,6 @@ textarea.input{min-height:6.5rem;resize:vertical}
         <li><span class="principles__no" aria-hidden="true">b.</span><h3 data-i18n="pr.2.t">Piloté par la donnée</h3><p data-i18n="pr.2.d">Chaque idée créative est testée, mesurée et ajustée. L’intuition propose, les résultats tranchent.</p></li>
         <li><span class="principles__no" aria-hidden="true">c.</span><h3 data-i18n="pr.3.t">Augmenté par l’IA</h3><p data-i18n="pr.3.d">L’IA accélère la production et automatise le suivi&nbsp;; votre équipe garde la main sur la relation client.</p></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- ===================== 04 BIS · RÉALISATIONS (aperçu, le détail est sur /work) ===================== -->
-  <section id="work" class="section theme-light grain teaser" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="teaser__panel theme-dark grain">
-        <div class="teaser__main">
-          <p class="kicker"><span data-i18n="work.kick">Réalisations choisies</span></p>
-          <h2 class="h2 teaser__title" id="work-title" data-split data-i18n="work.title">Des preuves, pas des <em class="em-coral">promesses.</em></h2>
-        </div>
-        <div class="teaser__aside" data-reveal>
-          <p class="lede" data-i18n="teaser.lede">Sites web, identité imprimée, motion et croissance mesurable — conçus pour de vraies entreprises à Tanger et au-delà.</p>
-          <a class="btn btn--primary" href="/work" data-magnetic="0.22"><span class="btn__label"><span data-i18n="teaser.cta">Découvrir nos réalisations</span><span class="btn__icon" aria-hidden="true"><svg class="ico"><use href="#i-arrow-r"/></svg><svg class="ico"><use href="#i-arrow-r"/></svg></span></span></a>
-        </div>
-        <ul class="teaser__facts" role="list" data-stagger>
-          <li data-i18n="teaser.f1">4 études de cas anonymisées</li>
-          <li data-i18n="teaser.f2">1,47&nbsp;M+ de vues vérifiées</li>
-          <li data-i18n="teaser.f3">Web, print &amp; motion</li>
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -1367,7 +1321,6 @@ textarea.input{min-height:6.5rem;resize:vertical}
           <h3 class="footer__h">Navigation</h3>
           <ul class="footer__list" role="list">
             <li><a href="#expertise" data-i18n="nav.expertise">Expertise</a></li>
-            <li><a href="/work" data-i18n="nav.work">Réalisations</a></li>
             <li><a href="#methode" data-i18n="nav.method">Méthode</a></li>
             <li><a href="#offres" data-i18n="nav.offers">Offres</a></li>
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
@@ -1416,10 +1369,9 @@ textarea.input{min-height:6.5rem;resize:vertical}
   <nav class="drawer__nav" aria-label="Navigation mobile" data-i18n-attr="aria-label:a.mobilenav">
     <ol class="drawer__list" role="list">
       <li style="--i:0"><a class="drawer__link" href="#expertise"><small>01</small><span data-i18n="nav.expertise">Expertise</span></a></li>
-      <li style="--i:1"><a class="drawer__link" href="/work"><small>02</small><span data-i18n="nav.work">Réalisations</span></a></li>
-      <li style="--i:2"><a class="drawer__link" href="#methode"><small>03</small><span data-i18n="nav.method">Méthode</span></a></li>
-      <li style="--i:3"><a class="drawer__link" href="#offres"><small>04</small><span data-i18n="nav.offers">Offres</span></a></li>
-      <li style="--i:4"><a class="drawer__link" href="#contact"><small>05</small><span data-i18n="nav.contact">Contact</span></a></li>
+      <li style="--i:1"><a class="drawer__link" href="#methode"><small>02</small><span data-i18n="nav.method">Méthode</span></a></li>
+      <li style="--i:2"><a class="drawer__link" href="#offres"><small>03</small><span data-i18n="nav.offers">Offres</span></a></li>
+      <li style="--i:3"><a class="drawer__link" href="#contact"><small>04</small><span data-i18n="nav.contact">Contact</span></a></li>
     </ol>
   </nav>
   <div class="drawer__foot">
@@ -1572,80 +1524,6 @@ const I18N_EN = {
  "pr.2.d": "Every creative idea is tested, measured and refined. Intuition proposes; results decide.",
  "pr.3.t": "AI-augmented",
  "pr.3.d": "AI speeds up production and automates follow-up; your team stays in charge of the customer relationship.",
- "work.back": "Back to Home",
- "nav.work": "Work",
- "hero.work": "Explore our Work",
- "work.kick": "Selected Work",
- "work.title": "Proof over <em class=\"em-coral\">promises.</em>",
- "work.lede": "Real systems built for real businesses — websites, print identity, motion, and measurable growth. Client identities anonymized for confidentiality.",
- "work.status": "Private Preview on Request",
- "work.play": "Play the video",
- "work.pause": "Pause the video",
- "work.unmute": "Unmute",
- "work.mute": "Mute",
- "work.problem": "Problem",
- "work.system": "System",
- "work.result": "Result",
- "work.ask": "Want to see full <em>unredacted previews</em> or build a system for your business?",
- "work.note": "Client identities anonymized for confidentiality. Full live previews available during discovery calls.",
- "w1.title": "Modest Couture Atelier <em>— Tangier</em>",
- "w1.t1": "Bilingual Web (AR/FR)",
- "w1.t2": "Print &amp; Packaging",
- "w1.t3": "Meta Growth",
- "w1.views": "Project views",
- "w1.v1": "Website",
- "w1.v2": "Collection",
- "w1.v3": "Cards",
- "w1.v4": "Inserts",
- "w1.c1": "Bilingual website · home",
- "w1.c2": "Bilingual website · collection",
- "w1.c3": "Business cards",
- "w1.c4": "Thank-you &amp; care cards · -10% Story-share",
- "w1.a1": "Website home page: large serif headline and a white abaya framed in an arch, client identity blurred",
- "w1.a2": "Collection page: three garments on hangers, each with its name and a made-to-order note",
- "w1.a3": "Sage green and ivory business cards, contact details and QR code blurred",
- "w1.a4": "Bilingual thank-you card and care card, with the 10% Story-share offer",
- "w1.problem": "A made-to-order piece has to earn trust before the first message — in Arabic as much as in French.",
- "w1.system": "Built a bilingual Arabic/French made-to-order couture showcase, cohesive print &amp; -10% Story-share retention cards, and a Meta Reels growth engine.",
- "w1.result": "Reach that goes well beyond existing followers, with strong roots in Tangier. Meta figures, 2026.",
- "w1.k1": "Total Views (2026)",
- "w1.k2": "Top Reel",
- "w1.k3": "Tangier Audience (97%&nbsp;Morocco)",
- "w1.k4": "Non-Follower Reach",
- "w1.n1": "1.47<em>M+</em>",
- "w1.n2": "110.6<em>K</em>",
- "w1.n3": "39.6<em>%</em>",
- "w1.n4": "78.5<em>%</em>",
- "w2.title": "Private Business School <em>— Tangier</em>",
- "w2.desc": "Proactive flagship redesign concept for a state-recognized business school in Tangier — restructuring Tronc Commun through DBA tracks and digital student cards into a clear admissions funnel.",
- "w2.c1": "Website concept",
- "w2.t1": "Institutional UX",
- "w2.t2": "Admissions Funnel",
- "w2.t3": "Web Dev",
- "w2.a1": "Business school website concept: headline and quick links, with the identity and campus photo blurred",
- "w3.title": "Automotive &amp; Detailing Studio <em>— Tangier</em>",
- "w3.desc": "Complete physical brand suite engineered for conversion — acrylic QR Google Reviews stand, WhatsApp &amp; GPS booking cards, and a 6th-wash-free loyalty system.",
- "w3.t1": "Print Identity",
- "w3.t2": "Local SEO System",
- "w3.t3": "Retention",
- "w3.a1": "Black and gold print suite: QR stand for Google reviews, booking cards and a loyalty card, identity blurred",
- "w4.title": "RRIZZEN Studio <em>Motion &amp; Video Production</em>",
- "w4.desc": "Custom motion systems, kinetic UI storytelling, and cinema-grade DaVinci Resolve color grading built to stop the scroll and communicate value in under 30 seconds.",
- "w4.t1": "Motion Graphics",
- "w4.t2": "Color Grading",
- "w4.t3": "Short-Form Reels",
- "w4.pick": "Choose the clip",
- "w4.v1": "Motion",
- "w4.v2": "Color Grading",
- "w4.a1": "RRIZZEN motion design reel",
- "w4.a2": "DaVinci Resolve color grading, before and after",
- "teaser.lede": "Websites, print identity, motion, and measurable growth — built for real businesses in Tangier and beyond.",
- "teaser.cta": "Explore Our Work",
- "teaser.f1": "4 Anonymized Case Studies",
- "teaser.f2": "1.47M+ Verified Views",
- "teaser.f3": "Web, Print &amp; Motion",
- "kick.exp": "Expertise",
- "kick.offers": "Offers &amp; simulator",
  "met.title": "The <em class=\"em-coral\">Rrizzen</em> Method",
  "met.lede": "Three stages, one obsession: turning your ambition into a growth system that is clear, measurable and built to last.",
  "about.kicker": "About",
@@ -3155,15 +3033,6 @@ const JS_STR = {
     if (hasGSAP && !reduceMotion) safe(initMagnetic);
     safe(initCursor);
   }
-
-  window.addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
-    let saved = null;
-    try { saved = localStorage.getItem(LANG_KEY); } catch (err) { /* stockage indisponible */ }
-    if ((saved === 'fr' || saved === 'en') && saved !== lang) safe(() => applyLang(saved, false));
-    const menu = $('#drawer');
-    if (menu && menu.open) { menu.classList.remove('is-closing'); menu.close(); lockScroll(false); }
-  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
